@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Jabiru · Web3 app directory</title>
 <meta name="description" content="Find the right Web3 app fast. Hundreds of curated tools for DeFi, trading, security, analytics and more, sorted into folders."/>
-<meta name="theme-color" content="#FF6B45"/>
+<meta name="theme-color" content="#0C0E0D"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="canonical" href="https://www.jabiru.app/app"/>
 <meta property="og:type" content="website"/>
@@ -270,7 +270,7 @@ function renderSidebar() {
 
 var STAR = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
 function buildCard(a, i) {
-  var bg = 'background:rgba(79,142,247,0.1)';
+  var bg = 'background:var(--surface3)';
   var icon = isImage(a.icon)
     ? '<div class="card-icon" style="' + bg + ';padding:0;overflow:hidden"><img src="' + esc(a.icon) + '" alt="" loading="lazy"/></div>'
     : '<div class="card-icon" style="' + bg + '">' + esc(a.icon || '🔗') + '</div>';

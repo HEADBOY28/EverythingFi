@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/icons/favicon.png"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <meta name="description" content="Jabiru is a curated directory of Web3 apps, organized by category."/>
-<meta name="theme-color" content="#FF6B45"/>
+<meta name="theme-color" content="#0C0E0D"/>
 <link rel="manifest" href="/manifest.webmanifest"/>
 <link rel="canonical" href="https://www.jabiru.app/"/>
 <meta property="og:type" content="website"/>
@@ -35,12 +35,6 @@
 <style>
   [hidden] { display: none !important; }
   body { display: flex; flex-direction: column; min-height: 100vh; position: relative; }
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(60% 50% at 50% 0%, var(--accentbg2), transparent 70%),
-      radial-gradient(40% 35% at 85% 85%, var(--accentbg), transparent 70%);
-  }
 
   /* Header */
   .lp-head { display: flex; align-items: center; gap: 12px; width: 100%; padding: 18px 20px; }
@@ -59,7 +53,7 @@
 
   /* Auth card */
   .lp-auth { width: min(420px, 100%); margin-top: 36px; background: var(--surface); border: 1px solid var(--border2);
-    border-radius: 18px; box-shadow: 0 1px 2px rgba(28,20,36,0.04), 0 12px 40px rgba(28,20,36,0.08); text-align: left; overflow: hidden; }
+    border-radius: 18px; box-shadow: var(--card-hover); text-align: left; overflow: hidden; }
   .lp-auth-body { padding: 26px 26px 22px; }
   .lp-auth-head { margin-bottom: 20px; }
   .lp-auth-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
@@ -69,7 +63,7 @@
   .lp-note { font-size: 12px; color: var(--text2); text-align: center; min-height: 18px; margin-top: 14px; }
   .lp-note:empty { display: none; }
   .lp-note.err { color: var(--red); }
-  .lp-note a { color: var(--accent); font-weight: 600; }
+  .lp-note a { color: var(--accent-ink); font-weight: 600; }
 
   .lp-divider { display: flex; align-items: center; gap: 12px; color: var(--text3); font-size: 11px; font-weight: 600;
     text-transform: uppercase; letter-spacing: .08em; margin: 18px 0; }
@@ -94,8 +88,8 @@
   .lp-auth-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 26px;
     background: var(--surface2); border-top: 1px solid var(--border2); font-size: 13px; color: var(--text2); }
   .lp-explore { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600; text-decoration: none; white-space: nowrap; }
-  .lp-explore:hover { color: var(--accent); }
-  .lp-auth-foot .lp-explore { color: var(--accent); }
+  .lp-explore:hover { color: var(--accent-ink); }
+  .lp-auth-foot .lp-explore { color: var(--accent-ink); }
   .lp-hl { color: var(--accent); }
   .lp-optin { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--accentbg); border: 1px solid var(--border3); }
   .lp-optin-q { font-size: 13px; font-weight: 600; margin: 0 0 10px; }
