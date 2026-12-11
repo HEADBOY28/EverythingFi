@@ -65,7 +65,7 @@
   --modal-shadow:0 24px 64px rgba(var(--shadow-rgb),0.18);
 
   /* Folder art */
-  --folder-back: #FFE6DC;
+  --folder-back: #FFF1EA;
   --folder-ring: #FFFFFF;
 
   color-scheme: light;
@@ -96,7 +96,7 @@
   --card-hover:  0 10px 28px rgba(0,0,0,0.45);
   --pop-shadow:  0 16px 40px rgba(0,0,0,0.5);
   --modal-shadow:0 24px 64px rgba(0,0,0,0.6);
-  --folder-back: #2A201C;
+  --folder-back: #231F1C;
   --folder-ring: #171A18;
   color-scheme: dark;
 }
@@ -125,7 +125,7 @@
     --card-hover:  0 10px 28px rgba(0,0,0,0.45);
     --pop-shadow:  0 16px 40px rgba(0,0,0,0.5);
     --modal-shadow:0 24px 64px rgba(0,0,0,0.6);
-    --folder-back: #2A201C;
+    --folder-back: #231F1C;
     --folder-ring: #171A18;
     color-scheme: dark;
   }
@@ -767,6 +767,7 @@ body{
   padding:16px 16px 8px;
 }
 .cat-item{display:flex;align-items:center;width:100%;}
+#sidebar .cat-item{padding:0;border:none;border-radius:0;background:none;cursor:default;}
 .cat-item .cat-trigger{flex:1;}
 .sidebar-manage{
   display:flex;align-items:center;gap:8px;
