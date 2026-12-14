@@ -1159,3 +1159,13 @@ body{
   background: var(--raised); border: 1px solid var(--border3); box-shadow: var(--pop-shadow); }
 .optin-bar[hidden] { display: none; }
 .optin-bar-q { font-size: 13px; font-weight: 600; }
+
+/* ── Seamless layout: no divider lines between nav, sidebar, sections and footer ── */
+.topnav{border-bottom:none;box-shadow:none;}
+.sidebar{border-right:none;}
+.intro-strip{border-bottom:none;}
+.cat-section-hdr{border-bottom:none;padding-bottom:0;}
+.sidebar-manage{border-top:none;}
+.lp-foot,.d-foot{border-top:none;}
+.d-head{border-bottom:none;}
+.d-hero{border-bottom:none;}
