@@ -170,13 +170,23 @@ function esc(s) {
 }
 function isImage(icon) { return /^(data:|https?:|icons\/)/.test(icon || ''); }
 
-// Categories in admin-defined order, then any others alphabetically.
+// Folders ranked by how many apps they hold, most first. Productivity is pinned to the top.
+// Ties keep the admin-defined order, then alphabetical.
+var PINNED_CAT = 'Productivity';
 function categories() {
-  var used = [];
-  site.apps.forEach(function (a) { if (used.indexOf(a.cat) < 0) used.push(a.cat); });
+  var used = [], count = {};
+  site.apps.forEach(function (a) {
+    if (used.indexOf(a.cat) < 0) used.push(a.cat);
+    count[a.cat] = (count[a.cat] || 0) + 1;
+  });
   var ordered = site.catOrder.filter(function (c) { return used.indexOf(c) >= 0; });
   var rest = used.filter(function (c) { return ordered.indexOf(c) < 0; }).sort();
-  return ordered.concat(rest);
+  var base = ordered.concat(rest);
+  return base.slice().sort(function (a, b) {
+    if (a === PINNED_CAT) return -1;
+    if (b === PINNED_CAT) return 1;
+    return (count[b] - count[a]) || (base.indexOf(a) - base.indexOf(b));
+  });
 }
 
 // Filters: tags live in data/tags.json (app id -> tags), grouped for the filter panel.
