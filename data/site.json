@@ -3440,6 +3440,15 @@
    "cat": "DeFi",
    "icon": "icons/383.png",
    "added": "2026-11-18"
+  },
+  {
+   "id": 384,
+   "name": "Grok University",
+   "url": "https://learn.grok.com",
+   "desc": "Free, self-paced courses on using Grok and AI agents for real work, with badges as you finish.",
+   "cat": "Educational",
+   "icon": "icons/384.jpg",
+   "added": "2026-12-16"
   }
  ]
 }
