@@ -328,7 +328,9 @@ function applySite() {
   $('socials').innerHTML = ['x', 'docs', 'telegram', 'discord'].filter(function (k) {
     return /^https:\/\//i.test(links[k] || '');
   }).map(function (k) {
-    return '<a class="lp-social" href="' + esc(links[k]) + '" target="_blank" rel="noopener noreferrer">' +
+    // Links to our own site (e.g. Docs) stay on whichever host is serving this page, so previews link to previews.
+    var href = links[k].replace(/^https:\/\/(www\.)?jabiru\.app(?=\/|$)/i, '') || '/';
+    return '<a class="lp-social" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' +
       ICONS[k] + '<span>' + LINK_LABELS[k] + '</span></a>';
   }).join('');
 }
