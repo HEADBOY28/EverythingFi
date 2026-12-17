@@ -261,11 +261,17 @@ function setFilterPanel(open) {
   document.getElementById('filter-btn').setAttribute('aria-expanded', open);
 }
 
-// Sidebar: one Overview entry. The Overview page holds everything: recent, new, saved and every folder.
+// Sidebar: Overview (recent, new, saved and every folder), then the folders in ranked order. No section labels.
 function renderSidebar() {
   var onOverview = activeTab === 'All';
   var out = '<button class="sidebar-all-btn' + (onOverview ? ' active' : '') + '" data-cat="All"' +
     (onOverview ? ' aria-current="page"' : '') + '><span>Overview</span></button>';
+  out += '<div class="sidebar-folders">';
+  categories().forEach(function (c) {
+    out += '<div class="cat-item"><button class="cat-trigger' + (activeTab === c ? ' active' : '') + '" data-cat="' + esc(c) + '"' +
+      (activeTab === c ? ' aria-current="page"' : '') + '><span class="cat-name">' + esc(c) + '</span></button></div>';
+  });
+  out += '</div>';
   document.getElementById('sidebar').innerHTML = out;
 }
 

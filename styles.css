@@ -1169,3 +1169,6 @@ body{
 .lp-foot,.d-foot{border-top:none;}
 .d-head{border-bottom:none;}
 .d-hero{border-bottom:none;}
+
+/* Sidebar: small gap between Overview and the folder list (no heading) */
+.sidebar-folders{margin-top:12px;}
