@@ -266,6 +266,10 @@ function renderSidebar() {
   var onOverview = activeTab === 'All';
   var out = '<button class="sidebar-all-btn' + (onOverview ? ' active' : '') + '" data-cat="All"' +
     (onOverview ? ' aria-current="page"' : '') + '><span>Overview</span></button>';
+  // Saved only shows once the visitor has starred at least one app.
+  var nSaved = byIds(mySavedIds()).length;
+  if (nSaved) out += '<button class="sidebar-all-btn' + (activeTab === SAVED ? ' active' : '') + '" data-cat="' + SAVED + '"' +
+    (activeTab === SAVED ? ' aria-current="page"' : '') + '><span>Saved</span></button>';
   out += '<div class="sidebar-folders">';
   categories().forEach(function (c) {
     out += '<div class="cat-item"><button class="cat-trigger' + (activeTab === c ? ' active' : '') + '" data-cat="' + esc(c) + '"' +
