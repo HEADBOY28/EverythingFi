@@ -261,20 +261,11 @@ function setFilterPanel(open) {
   document.getElementById('filter-btn').setAttribute('aria-expanded', open);
 }
 
-// Layout follows the original Claude web version: "Browse" sidebar, cards with the
-// category as a small tag at the bottom; "All tools" is grouped into category sections.
+// Sidebar: one Overview entry. The Overview page holds everything: recent, new, saved and every folder.
 function renderSidebar() {
-  var out = '<div class="sidebar-label">Browse</div>';
-  out += '<button class="sidebar-all-btn' + (activeTab === 'All' ? ' active' : '') + '" data-cat="All"><span>Home</span></button>';
-  var nNew = newApps().length;
-  if (nNew) out += '<button class="sidebar-all-btn' + (activeTab === NEW ? ' active' : '') + '" data-cat="' + NEW + '"><span>New this week</span><span class="side-count is-new">' + nNew + '</span></button>';
-  out += '<button class="sidebar-all-btn' + (activeTab === SAVED ? ' active' : '') + '" data-cat="' + SAVED + '"><span>Saved</span>' +
-    (mySavedIds().length ? '<span class="side-count">' + byIds(mySavedIds()).length + '</span>' : '') + '</button>';
-  out += '<div class="sidebar-label sidebar-label-sub">Folders</div>';
-  categories().forEach(function (c) {
-    out += '<div class="cat-item"><button class="cat-trigger' + (activeTab === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' +
-      '<span class="cat-name">' + esc(c) + '</span></button></div>';
-  });
+  var onOverview = activeTab === 'All';
+  var out = '<button class="sidebar-all-btn' + (onOverview ? ' active' : '') + '" data-cat="All"' +
+    (onOverview ? ' aria-current="page"' : '') + '><span>Overview</span></button>';
   document.getElementById('sidebar').innerHTML = out;
 }
 
@@ -370,7 +361,7 @@ function render() {
     // Opened folder: header with a way back, then the folder's apps.
     var total = appsForTab(activeTab).length;
     out = '<header class="lib-head folder-head">' +
-      '<button class="folder-backlink" data-folder="All"><span aria-hidden="true">&larr;</span> All tools</button>' +
+      '<button class="folder-backlink" data-folder="All"><span aria-hidden="true">&larr;</span> Overview</button>' +
       '<div class="folder-head-row"><span class="folder-head-icon">' + FOLDER_ICON + '</span>' +
       '<h1 class="lib-title">' + esc(activeTab) + '</h1><span class="lib-count">' + appCount(total) + '</span></div>' +
       '<p class="lib-sub">' + esc(catDesc(activeTab)) + '</p></header>' + activeFilterRow();
@@ -383,7 +374,7 @@ function render() {
         ? emptyState('No saved apps yet', 'Tap the star on any app to keep it here for next time.', '☆')
         : emptyState('Nothing in ' + activeTab + ' matches ' + label, 'Try another word, remove a filter, or go back to search all tools.');
   } else if (filtering) {
-    // Searching or filtering from All tools: results from every folder, grouped by folder.
+    // Searching or filtering from Overview: results from every folder, grouped by folder.
     out = '<header class="lib-head"><h1 class="lib-title">Results for ' + esc(label) + '</h1>' +
       '<p class="lib-sub">' + (list.length ? appCount(list.length) + ' across all folders' : 'Searched all folders') + '</p></header>' + activeFilterRow();
     out += list.length ? cats.map(function (cat) {
@@ -395,8 +386,8 @@ function render() {
         '<div class="grid">' + apps.map(buildCard).join('') + '</div></section>';
     }).join('') : emptyState('No apps found', activeTags.length ? 'Try removing a filter.' : 'Try a different name or keyword.');
   } else {
-    // All tools: the folder library.
-    out = '<header class="lib-head"><h1 class="lib-title">All tools</h1>' +
+    // Overview: recent, new and saved shelves, then every folder.
+    out = '<header class="lib-head"><h1 class="lib-title">Overview</h1>' +
       '<p class="lib-sub">' + site.apps.length + ' apps, sorted into ' + cats.length + ' folders. Open one to explore.</p></header>' +
       shelf('Jump back in', byIds(recentIds).slice(0, 6), null) +
       shelf('New on Jabiru', newApps().slice(0, 6), NEW) +
@@ -417,7 +408,7 @@ function render() {
   }
 }
 
-// A short row of apps on the All tools page, with an optional link to see them all.
+// A short row of apps on the Overview page, with an optional link to see them all.
 function shelf(title, apps, tab) {
   if (!apps.length) return '';
   return '<section class="cat-section shelf"><div class="cat-section-hdr"><span class="cat-section-hdr-name">' + esc(title) + '</span>' +
