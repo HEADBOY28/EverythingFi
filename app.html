@@ -345,7 +345,6 @@ function buildFolder(cat, i) {
     '</span></button>';
 }
 
-var FOLDER_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.3l2 2h8.7A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" fill="currentColor"/></svg>';
 
 var lastView = null;
 function render() {
@@ -365,11 +364,9 @@ function render() {
 
   if (activeTab !== 'All') {
     // Opened folder: header with a way back, then the folder's apps.
-    var total = appsForTab(activeTab).length;
     out = '<header class="lib-head folder-head">' +
       '<button class="folder-backlink" data-folder="All"><span aria-hidden="true">&larr;</span> Overview</button>' +
-      '<div class="folder-head-row"><span class="folder-head-icon">' + FOLDER_ICON + '</span>' +
-      '<h1 class="lib-title">' + esc(activeTab) + '</h1><span class="lib-count">' + appCount(total) + '</span></div>' +
+      '<div class="folder-head-row"><h1 class="lib-title">' + esc(activeTab) + '</h1></div>' +
       '<p class="lib-sub">' + esc(catDesc(activeTab)) + '</p></header>' + activeFilterRow();
     if (activeTab === SAVED || activeTab === NEW) list = appsForTab(activeTab).filter(function (a) { return list.indexOf(a) >= 0; });
     out += list.length
